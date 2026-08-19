@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotoFlash — Garage</title>
+  <meta name="description" content="Arma, cambia y analiza motocicletas. Combinaciones estilo Mario Kart, geometría real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23111114'/%3E%3Ccircle cx='20' cy='42' r='10' fill='%23ff6a00'/%3E%3Ccircle cx='46' cy='42' r='10' fill='%23ff6a00'/%3E%3Cpath d='M14 42 L28 22 H42 L52 42' fill='none' stroke='%23e8e4da' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark">MF</span>
+        <div>
+          <h1>MotoFlash</h1>
+          <p>Arma. Cambia. Analiza.</p>
+        </div>
+      </div>
+      <nav class="boxes" id="boxes" aria-label="Garage guardado"></nav>
+      <div class="top-actions">
+        <button type="button" class="ghost" id="btn-lights" aria-pressed="false">Faros</button>
+        <button type="button" class="ghost" id="btn-share">Compartir</button>
+        <button type="button" class="primary" id="btn-random">Ruleta</button>
+      </div>
+    </header>
+
+    <section class="presets" id="presets" aria-label="Combinaciones de fábrica"></section>
+
+    <main class="stage-grid">
+      <aside class="slot-rail" id="slots" aria-label="Piezas"></aside>
+
+      <section class="stage">
+        <div class="stage-chrome">
+          <span class="badge" id="class-badge">Garage</span>
+          <span class="hint" id="combo-hint">Elige un slot y cambia piezas como en el menú de karts.</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="bike" width="1100" height="560" aria-label="Vista lateral de la motocicleta"></canvas>
+        </div>
+        <div class="paints" id="paints" aria-label="Pintura"></div>
+      </section>
+
+      <aside class="sheet" aria-label="Análisis">
+        <div class="sheet-head">
+          <h2 id="class-title">Ficha técnica</h2>
+          <p id="class-uses"></p>
+        </div>
+        <canvas id="radar" width="320" height="280" aria-hidden="true"></canvas>
+        <ul class="bars" id="bars"></ul>
+        <dl class="specs" id="specs"></dl>
+        <p class="narrative" id="narrative"></p>
+        <ul class="flags" id="flags"></ul>
+      </aside>
+    </main>
+
+    <footer class="dock">
+      <div class="dock-head">
+        <button type="button" class="cycle" id="btn-prev" aria-label="Pieza anterior">‹</button>
+        <div>
+          <p class="dock-slot" id="dock-slot">Chasis</p>
+          <p class="dock-name" id="dock-name">—</p>
+        </div>
+        <button type="button" class="cycle" id="btn-next" aria-label="Pieza siguiente">›</button>
+      </div>
+      <div class="carousel" id="carousel"></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/js/bike.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

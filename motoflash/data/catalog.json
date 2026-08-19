@@ -1,0 +1,956 @@
+{
+  "name": "MotoFlash",
+  "version": 1,
+  "slots": [
+    { "id": "chasis", "name": "Chasis", "hint": "La geometría de la moto" },
+    { "id": "motor", "name": "Motor", "hint": "Corazón y carácter" },
+    { "id": "tanque", "name": "Tanque", "hint": "Autonomía y silueta" },
+    { "id": "asiento", "name": "Asiento", "hint": "Ergonomía y estilo" },
+    { "id": "ruedas", "name": "Ruedas", "hint": "Agarre y peso no suspendido" },
+    { "id": "frenos", "name": "Frenos", "hint": "Potencia de detención" },
+    { "id": "escape", "name": "Escape", "hint": "Flujo, peso y sonido" },
+    { "id": "carenado", "name": "Carenado", "hint": "Aero y protección" },
+    { "id": "manillar", "name": "Manillar", "hint": "Control y postura" },
+    { "id": "faros", "name": "Faros", "hint": "Presencia frontal" }
+  ],
+  "analysis": {
+    "accelCoefficient": 2.72,
+    "dragByFairing": {
+      "none": 0.58,
+      "flyscreen": 0.52,
+      "half": 0.44,
+      "full": 0.31,
+      "beak": 0.49,
+      "number": 0.56
+    },
+    "barDrag": {
+      "clipon": 0.0,
+      "street": 0.03,
+      "clubman": 0.01,
+      "taper": 0.05,
+      "ape": 0.09,
+      "high": 0.07
+    }
+  },
+  "paints": [
+    { "id": "onyx", "name": "Ónix mate", "primary": "#1a1c1f", "secondary": "#2c2f34", "stripe": "#c9a227", "metal": "#8d9096" },
+    { "id": "racing-red", "name": "Rojo competición", "primary": "#c1121f", "secondary": "#111111", "stripe": "#f4f1ea", "metal": "#d0d3d8" },
+    { "id": "yamaha-blue", "name": "Azul circuito", "primary": "#0b3d91", "secondary": "#f4f1ea", "stripe": "#d4a017", "metal": "#c5c8ce" },
+    { "id": "ktm-orange", "name": "Naranja fábrica", "primary": "#ff6a00", "secondary": "#161616", "stripe": "#111111", "metal": "#9aa0a6" },
+    { "id": "kawi-green", "name": "Verde lima", "primary": "#8ee000", "secondary": "#111111", "stripe": "#f4f1ea", "metal": "#c5c8ce" },
+    { "id": "pearl", "name": "Perla", "primary": "#e8e4da", "secondary": "#2a2d32", "stripe": "#c1121f", "metal": "#d9dbe0" },
+    { "id": "ducati-yellow", "name": "Amarillo pista", "primary": "#f0c400", "secondary": "#1a1a1a", "stripe": "#c1121f", "metal": "#d0d3d8" },
+    { "id": "titanium", "name": "Titanio", "primary": "#6e737a", "secondary": "#2c3036", "stripe": "#d7dde4", "metal": "#aeb4bb" },
+    { "id": "cafe-two", "name": "Bicolor café", "primary": "#6b2d2d", "secondary": "#cbb79a", "stripe": "#1a1a1a", "metal": "#b7a078" },
+    { "id": "stealth", "name": "Stealth", "primary": "#3a3d42", "secondary": "#1c1e22", "stripe": "#5b8def", "metal": "#7a7e86" }
+  ],
+  "parts": {
+    "chasis": [
+      {
+        "id": "street-trellis",
+        "name": "Trellis calle",
+        "subtitle": "Tubular visto, geometría street",
+        "origin": "Italia",
+        "year": 2023,
+        "price": 2100,
+        "weight": 44,
+        "draw": "trellis",
+        "tags": ["naked", "street"],
+        "geometry": {
+          "wheelbase": 372,
+          "seatHeight": 214,
+          "rakeDeg": 24.5,
+          "trail": 98,
+          "groundClearance": 46,
+          "stiffness": 78,
+          "cg": 52,
+          "wheelbaseMm": 1405,
+          "seatMm": 810
+        },
+        "stats": { "handling": 82, "comfort": 72, "style": 80, "aero": 8 }
+      },
+      {
+        "id": "sport-beam",
+        "name": "Doble viga aluminio",
+        "subtitle": "Twin-spar de pista",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 3400,
+        "weight": 38,
+        "draw": "beam",
+        "tags": ["sport", "pista"],
+        "geometry": {
+          "wheelbase": 358,
+          "seatHeight": 222,
+          "rakeDeg": 23.5,
+          "trail": 90,
+          "groundClearance": 42,
+          "stiffness": 94,
+          "cg": 48,
+          "wheelbaseMm": 1400,
+          "seatMm": 830
+        },
+        "stats": { "handling": 93, "comfort": 42, "style": 86, "aero": 18 }
+      },
+      {
+        "id": "cafe-loop",
+        "name": "Loop featherbed",
+        "subtitle": "Doble cuna clásica",
+        "origin": "Reino Unido",
+        "year": 1972,
+        "price": 1800,
+        "weight": 49,
+        "draw": "loop",
+        "tags": ["cafe", "clasica"],
+        "geometry": {
+          "wheelbase": 366,
+          "seatHeight": 208,
+          "rakeDeg": 26.0,
+          "trail": 105,
+          "groundClearance": 40,
+          "stiffness": 68,
+          "cg": 50,
+          "wheelbaseMm": 1395,
+          "seatMm": 780
+        },
+        "stats": { "handling": 74, "comfort": 58, "style": 94, "aero": 6 }
+      },
+      {
+        "id": "adventure-steel",
+        "name": "Cuna adventure",
+        "subtitle": "Acero, recorrido largo",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 2600,
+        "weight": 56,
+        "draw": "adventure",
+        "tags": ["adventure", "viaje"],
+        "geometry": {
+          "wheelbase": 392,
+          "seatHeight": 248,
+          "rakeDeg": 26.5,
+          "trail": 112,
+          "groundClearance": 78,
+          "stiffness": 72,
+          "cg": 62,
+          "wheelbaseMm": 1520,
+          "seatMm": 875
+        },
+        "stats": { "handling": 70, "comfort": 86, "style": 76, "aero": 10 }
+      },
+      {
+        "id": "cruiser-softail",
+        "name": "Softail bajo",
+        "subtitle": "Batalla larga, asiento bajo",
+        "origin": "EE. UU.",
+        "year": 2022,
+        "price": 2800,
+        "weight": 64,
+        "draw": "cruiser",
+        "tags": ["cruiser", "custom"],
+        "geometry": {
+          "wheelbase": 430,
+          "seatHeight": 168,
+          "rakeDeg": 30.0,
+          "trail": 140,
+          "groundClearance": 32,
+          "stiffness": 60,
+          "cg": 42,
+          "wheelbaseMm": 1625,
+          "seatMm": 680
+        },
+        "stats": { "handling": 52, "comfort": 88, "style": 84, "aero": 4 }
+      },
+      {
+        "id": "scrambler-cradle",
+        "name": "Cuna scrambler",
+        "subtitle": "Simple, lista para tierra",
+        "origin": "Italia",
+        "year": 2021,
+        "price": 1700,
+        "weight": 46,
+        "draw": "scrambler",
+        "tags": ["scrambler", "street"],
+        "geometry": {
+          "wheelbase": 376,
+          "seatHeight": 226,
+          "rakeDeg": 25.0,
+          "trail": 102,
+          "groundClearance": 62,
+          "stiffness": 70,
+          "cg": 56,
+          "wheelbaseMm": 1445,
+          "seatMm": 840
+        },
+        "stats": { "handling": 78, "comfort": 74, "style": 88, "aero": 5 }
+      }
+    ],
+    "motor": [
+      {
+        "id": "i4-998",
+        "name": "Tetracyl 998",
+        "subtitle": "4 en línea, 185 cv",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 6200,
+        "weight": 68,
+        "draw": "i4",
+        "tags": ["sport", "pista"],
+        "stats": { "hp": 185, "nm": 112, "cc": 998, "cylinders": 4, "consumo": 6.8, "smooth": 90, "style": 82, "vibes": 18 }
+      },
+      {
+        "id": "vtwin-1200",
+        "name": "L-Twin 1200",
+        "subtitle": "V2 a 90°, 118 cv",
+        "origin": "Italia",
+        "year": 2022,
+        "price": 5400,
+        "weight": 74,
+        "draw": "vtwin",
+        "tags": ["sport", "naked"],
+        "stats": { "hp": 118, "nm": 125, "cc": 1198, "cylinders": 2, "consumo": 5.5, "smooth": 62, "style": 92, "vibes": 48 }
+      },
+      {
+        "id": "twin-890",
+        "name": "LC8c 890",
+        "subtitle": "Bicilíndrico paralelo, 119 cv",
+        "origin": "Austria",
+        "year": 2023,
+        "price": 4100,
+        "weight": 56,
+        "draw": "parallel",
+        "tags": ["naked", "adventure"],
+        "stats": { "hp": 119, "nm": 99, "cc": 889, "cylinders": 2, "consumo": 4.7, "smooth": 74, "style": 78, "vibes": 32 }
+      },
+      {
+        "id": "triple-765",
+        "name": "Triple 765",
+        "subtitle": "3 en línea, 128 cv",
+        "origin": "Reino Unido",
+        "year": 2024,
+        "price": 4800,
+        "weight": 52,
+        "draw": "triple",
+        "tags": ["naked", "street"],
+        "stats": { "hp": 128, "nm": 80, "cc": 765, "cylinders": 3, "consumo": 5.1, "smooth": 84, "style": 88, "vibes": 22 }
+      },
+      {
+        "id": "single-450",
+        "name": "Thumper 450",
+        "subtitle": "Monocilíndrico, 62 cv",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 2200,
+        "weight": 36,
+        "draw": "single",
+        "tags": ["scrambler", "cafe"],
+        "stats": { "hp": 62, "nm": 50, "cc": 449, "cylinders": 1, "consumo": 3.5, "smooth": 48, "style": 80, "vibes": 70 }
+      },
+      {
+        "id": "boxer-1250",
+        "name": "Bóxer 1250",
+        "subtitle": "Bóxer, 136 cv y 143 Nm",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 5900,
+        "weight": 81,
+        "draw": "boxer",
+        "tags": ["adventure", "viaje"],
+        "stats": { "hp": 136, "nm": 143, "cc": 1254, "cylinders": 2, "consumo": 5.6, "smooth": 80, "style": 86, "vibes": 28 }
+      }
+    ],
+    "tanque": [
+      {
+        "id": "sport-17",
+        "name": "Depósito afilado 17 L",
+        "subtitle": "Rodillas adentro, pista",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 620,
+        "weight": 8.4,
+        "draw": "sport",
+        "tags": ["sport"],
+        "stats": { "liters": 17, "aero": 16, "comfort": 48, "style": 84, "handling": 8 }
+      },
+      {
+        "id": "naked-18",
+        "name": "Depósito street 18 L",
+        "subtitle": "Volumen y agarre de rodilla",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 480,
+        "weight": 8.1,
+        "draw": "naked",
+        "tags": ["naked", "street"],
+        "stats": { "liters": 18, "aero": 8, "comfort": 70, "style": 74, "handling": 4 }
+      },
+      {
+        "id": "cafe-12",
+        "name": "Manx 12 L",
+        "subtitle": "Largo, tapón de rodilla",
+        "origin": "Reino Unido",
+        "year": 1968,
+        "price": 540,
+        "weight": 6.2,
+        "draw": "cafe",
+        "tags": ["cafe"],
+        "stats": { "liters": 12, "aero": 10, "comfort": 52, "style": 96, "handling": 6 }
+      },
+      {
+        "id": "adventure-30",
+        "name": "Touring 30 L",
+        "subtitle": "Autonomía de continente",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 890,
+        "weight": 12.5,
+        "draw": "adventure",
+        "tags": ["adventure", "viaje"],
+        "stats": { "liters": 30, "aero": 6, "comfort": 78, "style": 70, "handling": -6 }
+      },
+      {
+        "id": "cruiser-14",
+        "name": "Lágrima 14 L",
+        "subtitle": "Teardrop clásico",
+        "origin": "EE. UU.",
+        "year": 2020,
+        "price": 510,
+        "weight": 7.4,
+        "draw": "cruiser",
+        "tags": ["cruiser"],
+        "stats": { "liters": 14, "aero": 2, "comfort": 80, "style": 88, "handling": 0 }
+      },
+      {
+        "id": "scrambler-13",
+        "name": "Side-cover 13 L",
+        "subtitle": "Compacto con rodilleras",
+        "origin": "Italia",
+        "year": 2021,
+        "price": 430,
+        "weight": 6.8,
+        "draw": "scrambler",
+        "tags": ["scrambler"],
+        "stats": { "liters": 13, "aero": 4, "comfort": 66, "style": 86, "handling": 4 }
+      }
+    ],
+    "asiento": [
+      {
+        "id": "cowl-solo",
+        "name": "Colín monoposto",
+        "subtitle": "Cowl de competición",
+        "origin": "Italia",
+        "year": 2024,
+        "price": 380,
+        "weight": 3.2,
+        "draw": "cowl",
+        "tags": ["sport", "pista"],
+        "stats": { "comfort": 28, "style": 90, "aero": 12, "handling": 4 }
+      },
+      {
+        "id": "naked-dual",
+        "name": "Biplaza street",
+        "subtitle": "Dos plazas, uso diario",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 260,
+        "weight": 4.6,
+        "draw": "dual",
+        "tags": ["naked", "street"],
+        "stats": { "comfort": 76, "style": 62, "aero": 2, "handling": 0 }
+      },
+      {
+        "id": "cafe-hump",
+        "name": "Hump café",
+        "subtitle": "Joroba clásica",
+        "origin": "Reino Unido",
+        "year": 1974,
+        "price": 340,
+        "weight": 3.8,
+        "draw": "hump",
+        "tags": ["cafe"],
+        "stats": { "comfort": 44, "style": 96, "aero": 8, "handling": 2 }
+      },
+      {
+        "id": "rally-adv",
+        "name": "Rally 2-piece",
+        "subtitle": "Alto, firme, de viaje",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 520,
+        "weight": 5.8,
+        "draw": "rally",
+        "tags": ["adventure", "viaje"],
+        "stats": { "comfort": 84, "style": 70, "aero": 2, "handling": -2 }
+      },
+      {
+        "id": "king-cruiser",
+        "name": "King & Queen",
+        "subtitle": "Escalonado, bajo",
+        "origin": "EE. UU.",
+        "year": 2019,
+        "price": 410,
+        "weight": 7.2,
+        "draw": "king",
+        "tags": ["cruiser"],
+        "stats": { "comfort": 92, "style": 80, "aero": 0, "handling": -4 }
+      },
+      {
+        "id": "pan-flat",
+        "name": "Pan plano",
+        "subtitle": "Plano, correa, número",
+        "origin": "Italia",
+        "year": 2021,
+        "price": 290,
+        "weight": 3.5,
+        "draw": "pan",
+        "tags": ["scrambler", "cafe"],
+        "stats": { "comfort": 60, "style": 88, "aero": 2, "handling": 2 }
+      }
+    ],
+    "ruedas": [
+      {
+        "id": "sport-17",
+        "name": "Aleación 17\" 5 radios",
+        "subtitle": "120/70 · 190/55",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 980,
+        "weight": 22.4,
+        "draw": "sport5",
+        "tags": ["sport", "naked"],
+        "stats": { "grip": 88, "handling": 86, "comfort": 62, "style": 74, "frontR": 80, "rearR": 80, "frontW": 15, "rearW": 24, "unspring": 22 }
+      },
+      {
+        "id": "forged-17",
+        "name": "Forjadas 17\" pista",
+        "subtitle": "Ultraligeras, 200/55",
+        "origin": "Italia",
+        "year": 2024,
+        "price": 2100,
+        "weight": 16.8,
+        "draw": "forged",
+        "tags": ["sport", "pista"],
+        "stats": { "grip": 94, "handling": 96, "comfort": 50, "style": 88, "frontR": 79, "rearR": 80, "frontW": 16, "rearW": 26, "unspring": 14 }
+      },
+      {
+        "id": "spoked-21",
+        "name": "Radios 21\" / 18\"",
+        "subtitle": "Tacos mixtos adventure",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 1400,
+        "weight": 28.6,
+        "draw": "spoked21",
+        "tags": ["adventure"],
+        "stats": { "grip": 70, "handling": 64, "comfort": 78, "style": 80, "frontR": 96, "rearR": 84, "frontW": 14, "rearW": 18, "unspring": 30 }
+      },
+      {
+        "id": "fat-16",
+        "name": "Fat 16\" cruiser",
+        "subtitle": "200 mm atrás, mucho estilo",
+        "origin": "EE. UU.",
+        "year": 2021,
+        "price": 1200,
+        "weight": 32.0,
+        "draw": "fat16",
+        "tags": ["cruiser"],
+        "stats": { "grip": 72, "handling": 48, "comfort": 82, "style": 90, "frontR": 78, "rearR": 82, "frontW": 16, "rearW": 34, "unspring": 34 }
+      },
+      {
+        "id": "scrambler-19",
+        "name": "Radios 19\" / 17\"",
+        "subtitle": "Pista-tierra, block tread",
+        "origin": "Italia",
+        "year": 2022,
+        "price": 1100,
+        "weight": 24.8,
+        "draw": "spoked19",
+        "tags": ["scrambler"],
+        "stats": { "grip": 76, "handling": 74, "comfort": 70, "style": 86, "frontR": 88, "rearR": 80, "frontW": 14, "rearW": 18, "unspring": 26 }
+      },
+      {
+        "id": "cafe-18",
+        "name": "Aleación 18\" clásica",
+        "subtitle": "Perfil alto, look 70s",
+        "origin": "Reino Unido",
+        "year": 1975,
+        "price": 860,
+        "weight": 26.2,
+        "draw": "cafe18",
+        "tags": ["cafe"],
+        "stats": { "grip": 68, "handling": 70, "comfort": 66, "style": 92, "frontR": 86, "rearR": 86, "frontW": 13, "rearW": 16, "unspring": 28 }
+      }
+    ],
+    "frenos": [
+      {
+        "id": "radial-mono",
+        "name": "Radial monobloque",
+        "subtitle": "Doble disco 330 mm",
+        "origin": "Italia",
+        "year": 2024,
+        "price": 1600,
+        "weight": 6.4,
+        "draw": "radial",
+        "tags": ["sport", "pista"],
+        "stats": { "brake": 96, "handling": 8, "style": 86, "feel": 94 }
+      },
+      {
+        "id": "abs-street",
+        "name": "ABS street 320",
+        "subtitle": "Doble disco con ABS",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 980,
+        "weight": 7.1,
+        "draw": "street",
+        "tags": ["naked", "street"],
+        "stats": { "brake": 82, "handling": 4, "style": 64, "feel": 78 }
+      },
+      {
+        "id": "adv-disc",
+        "name": "Discos adventure",
+        "subtitle": "Petal 305, off-road ABS",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 1100,
+        "weight": 6.8,
+        "draw": "adv",
+        "tags": ["adventure"],
+        "stats": { "brake": 78, "handling": 2, "style": 70, "feel": 80 }
+      },
+      {
+        "id": "cruiser-combo",
+        "name": "Disco + tambor",
+        "subtitle": "Delantero disco, trasero clásico",
+        "origin": "EE. UU.",
+        "year": 2018,
+        "price": 620,
+        "weight": 8.2,
+        "draw": "combo",
+        "tags": ["cruiser", "cafe"],
+        "stats": { "brake": 58, "handling": -4, "style": 78, "feel": 60 }
+      }
+    ],
+    "escape": [
+      {
+        "id": "slip-ti",
+        "name": "Slip-on titanio",
+        "subtitle": "Alto, ligero, pista",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 980,
+        "weight": 3.4,
+        "draw": "slip",
+        "tags": ["sport"],
+        "stats": { "hp": 4, "aero": 2, "style": 84, "comfort": -6, "noise": 78 }
+      },
+      {
+        "id": "under-short",
+        "name": "Corto bajo motor",
+        "subtitle": "Escapó bajo, masivo central",
+        "origin": "Italia",
+        "year": 2023,
+        "price": 720,
+        "weight": 5.6,
+        "draw": "under",
+        "tags": ["naked", "sport"],
+        "stats": { "hp": 2, "aero": 8, "style": 70, "comfort": 4, "noise": 62 }
+      },
+      {
+        "id": "megaphone",
+        "name": "Megáfono café",
+        "subtitle": "Conos reverse-cone",
+        "origin": "Reino Unido",
+        "year": 1971,
+        "price": 640,
+        "weight": 6.1,
+        "draw": "megaphone",
+        "tags": ["cafe"],
+        "stats": { "hp": 3, "aero": 0, "style": 96, "comfort": -8, "noise": 88 }
+      },
+      {
+        "id": "high-scrambler",
+        "name": "Alto 2-1 scrambler",
+        "subtitle": "Salida alta lado derecho",
+        "origin": "Italia",
+        "year": 2021,
+        "price": 690,
+        "weight": 5.8,
+        "draw": "high",
+        "tags": ["scrambler"],
+        "stats": { "hp": 2, "aero": 0, "style": 90, "comfort": 2, "noise": 80 }
+      },
+      {
+        "id": "shotgun",
+        "name": "Shotgun dual",
+        "subtitle": "Dos salidas laterales",
+        "origin": "EE. UU.",
+        "year": 2020,
+        "price": 740,
+        "weight": 8.4,
+        "draw": "shotgun",
+        "tags": ["cruiser"],
+        "stats": { "hp": 1, "aero": 0, "style": 88, "comfort": 6, "noise": 74 }
+      },
+      {
+        "id": "hex-adv",
+        "name": "Hex adventure",
+        "subtitle": "Silenciador alto izquierdo",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 810,
+        "weight": 6.6,
+        "draw": "hex",
+        "tags": ["adventure"],
+        "stats": { "hp": 2, "aero": 2, "style": 76, "comfort": 8, "noise": 58 }
+      }
+    ],
+    "carenado": [
+      {
+        "id": "none",
+        "name": "Sin carenado",
+        "subtitle": "Motor y trellis a la vista",
+        "origin": "—",
+        "year": 2024,
+        "price": 0,
+        "weight": 0,
+        "draw": "none",
+        "tags": ["naked"],
+        "stats": { "aero": 0, "comfort": 40, "style": 70, "handling": 2 }
+      },
+      {
+        "id": "flyscreen",
+        "name": "Flyscreen",
+        "subtitle": "Pantalla corta de calle",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 180,
+        "weight": 1.2,
+        "draw": "flyscreen",
+        "tags": ["naked", "street"],
+        "stats": { "aero": 18, "comfort": 58, "style": 68, "handling": 0 }
+      },
+      {
+        "id": "half",
+        "name": "Medio carenado",
+        "subtitle": "Cubre tija y faro",
+        "origin": "Japón",
+        "year": 2022,
+        "price": 640,
+        "weight": 4.8,
+        "draw": "half",
+        "tags": ["naked", "sport"],
+        "stats": { "aero": 48, "comfort": 64, "style": 78, "handling": 2 }
+      },
+      {
+        "id": "full",
+        "name": "Carenado integral",
+        "subtitle": "Superbike, doble burbuja",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 1450,
+        "weight": 9.6,
+        "draw": "full",
+        "tags": ["sport", "pista"],
+        "stats": { "aero": 92, "comfort": 52, "style": 88, "handling": 6 }
+      },
+      {
+        "id": "beak",
+        "name": "Pico adventure",
+        "subtitle": "Beak + cúpula alta",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 920,
+        "weight": 6.4,
+        "draw": "beak",
+        "tags": ["adventure"],
+        "stats": { "aero": 54, "comfort": 82, "style": 80, "handling": -2 }
+      },
+      {
+        "id": "number",
+        "name": "Number board café",
+        "subtitle": "Placa de número y mini cúpula",
+        "origin": "Reino Unido",
+        "year": 1972,
+        "price": 260,
+        "weight": 1.8,
+        "draw": "number",
+        "tags": ["cafe"],
+        "stats": { "aero": 12, "comfort": 36, "style": 94, "handling": 2 }
+      }
+    ],
+    "manillar": [
+      {
+        "id": "clipon",
+        "name": "Clip-on bajos",
+        "subtitle": "Postura de ataque",
+        "origin": "Italia",
+        "year": 2024,
+        "price": 240,
+        "weight": 1.6,
+        "draw": "clipon",
+        "tags": ["sport", "cafe"],
+        "stats": { "handling": 88, "comfort": 28, "style": 86, "control": 90 }
+      },
+      {
+        "id": "street",
+        "name": "Manillar street",
+        "subtitle": "Ancho, ligera caída",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 160,
+        "weight": 1.8,
+        "draw": "street",
+        "tags": ["naked", "street"],
+        "stats": { "handling": 80, "comfort": 74, "style": 70, "control": 84 }
+      },
+      {
+        "id": "clubman",
+        "name": "Clubman",
+        "subtitle": "Bajo y estrecho, 70s",
+        "origin": "Reino Unido",
+        "year": 1970,
+        "price": 190,
+        "weight": 1.5,
+        "draw": "clubman",
+        "tags": ["cafe"],
+        "stats": { "handling": 76, "comfort": 34, "style": 94, "control": 72 }
+      },
+      {
+        "id": "taper",
+        "name": "Taper adventure",
+        "subtitle": "Alto, fat-bar, cross",
+        "origin": "Austria",
+        "year": 2023,
+        "price": 280,
+        "weight": 2.2,
+        "draw": "taper",
+        "tags": ["adventure", "scrambler"],
+        "stats": { "handling": 70, "comfort": 86, "style": 74, "control": 88 }
+      },
+      {
+        "id": "ape",
+        "name": "Ape hanger",
+        "subtitle": "Alto custom",
+        "origin": "EE. UU.",
+        "year": 2018,
+        "price": 220,
+        "weight": 2.6,
+        "draw": "ape",
+        "tags": ["cruiser"],
+        "stats": { "handling": 42, "comfort": 70, "style": 84, "control": 50 }
+      },
+      {
+        "id": "high",
+        "name": "Alto scrambler",
+        "subtitle": "Recto y elevado",
+        "origin": "Italia",
+        "year": 2021,
+        "price": 170,
+        "weight": 1.9,
+        "draw": "high",
+        "tags": ["scrambler"],
+        "stats": { "handling": 72, "comfort": 80, "style": 82, "control": 80 }
+      }
+    ],
+    "faros": [
+      {
+        "id": "twin-led",
+        "name": "Doble LED sport",
+        "subtitle": "Ópticas gemelas",
+        "origin": "Japón",
+        "year": 2024,
+        "price": 420,
+        "weight": 1.8,
+        "draw": "twin",
+        "tags": ["sport"],
+        "stats": { "style": 84, "comfort": 8, "aero": 6 }
+      },
+      {
+        "id": "round-classic",
+        "name": "Redondo clásico",
+        "subtitle": "Ø180 mm, cristal",
+        "origin": "Reino Unido",
+        "year": 1969,
+        "price": 160,
+        "weight": 2.4,
+        "draw": "round",
+        "tags": ["cafe", "scrambler"],
+        "stats": { "style": 90, "comfort": 4, "aero": 0 }
+      },
+      {
+        "id": "projector",
+        "name": "Proyector naked",
+        "subtitle": "LED compacto",
+        "origin": "Japón",
+        "year": 2023,
+        "price": 280,
+        "weight": 1.3,
+        "draw": "projector",
+        "tags": ["naked", "street"],
+        "stats": { "style": 72, "comfort": 10, "aero": 4 }
+      },
+      {
+        "id": "adv-led",
+        "name": "LED adventure",
+        "subtitle": "Matriz + DRL",
+        "origin": "Alemania",
+        "year": 2023,
+        "price": 540,
+        "weight": 2.1,
+        "draw": "adv",
+        "tags": ["adventure"],
+        "stats": { "style": 76, "comfort": 16, "aero": 4 }
+      },
+      {
+        "id": "bucket",
+        "name": "Cubo cruiser",
+        "subtitle": "Faro grande cromado",
+        "origin": "EE. UU.",
+        "year": 2019,
+        "price": 210,
+        "weight": 3.0,
+        "draw": "bucket",
+        "tags": ["cruiser"],
+        "stats": { "style": 82, "comfort": 8, "aero": 0 }
+      },
+      {
+        "id": "tiny",
+        "name": "Mini café",
+        "subtitle": "Pequeño, bajo, racing",
+        "origin": "Italia",
+        "year": 1974,
+        "price": 140,
+        "weight": 1.1,
+        "draw": "tiny",
+        "tags": ["cafe"],
+        "stats": { "style": 88, "comfort": 0, "aero": 8 }
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "pista",
+      "name": "Pista callejera",
+      "blurb": "Integral, 998 y clip-ons.",
+      "paint": "racing-red",
+      "parts": {
+        "chasis": "sport-beam",
+        "motor": "i4-998",
+        "tanque": "sport-17",
+        "asiento": "cowl-solo",
+        "ruedas": "forged-17",
+        "frenos": "radial-mono",
+        "escape": "slip-ti",
+        "carenado": "full",
+        "manillar": "clipon",
+        "faros": "twin-led"
+      }
+    },
+    {
+      "id": "naked",
+      "name": "Streetfighter",
+      "blurb": "Triple británico, a la vista.",
+      "paint": "yamaha-blue",
+      "parts": {
+        "chasis": "street-trellis",
+        "motor": "triple-765",
+        "tanque": "naked-18",
+        "asiento": "naked-dual",
+        "ruedas": "sport-17",
+        "frenos": "abs-street",
+        "escape": "under-short",
+        "carenado": "flyscreen",
+        "manillar": "street",
+        "faros": "projector"
+      }
+    },
+    {
+      "id": "cafe",
+      "name": "Café 1974",
+      "blurb": "Hump, megáfono y clubmans.",
+      "paint": "cafe-two",
+      "parts": {
+        "chasis": "cafe-loop",
+        "motor": "single-450",
+        "tanque": "cafe-12",
+        "asiento": "cafe-hump",
+        "ruedas": "cafe-18",
+        "frenos": "cruiser-combo",
+        "escape": "megaphone",
+        "carenado": "number",
+        "manillar": "clubman",
+        "faros": "tiny"
+      }
+    },
+    {
+      "id": "africa",
+      "name": "Continente",
+      "blurb": "Bóxer, 30 litros y pico.",
+      "paint": "pearl",
+      "parts": {
+        "chasis": "adventure-steel",
+        "motor": "boxer-1250",
+        "tanque": "adventure-30",
+        "asiento": "rally-adv",
+        "ruedas": "spoked-21",
+        "frenos": "adv-disc",
+        "escape": "hex-adv",
+        "carenado": "beak",
+        "manillar": "taper",
+        "faros": "adv-led"
+      }
+    },
+    {
+      "id": "cruiser",
+      "name": "Noche larga",
+      "blurb": "Bajo, V2 y shotgun.",
+      "paint": "onyx",
+      "parts": {
+        "chasis": "cruiser-softail",
+        "motor": "vtwin-1200",
+        "tanque": "cruiser-14",
+        "asiento": "king-cruiser",
+        "ruedas": "fat-16",
+        "frenos": "cruiser-combo",
+        "escape": "shotgun",
+        "carenado": "none",
+        "manillar": "ape",
+        "faros": "bucket"
+      }
+    },
+    {
+      "id": "scrambler",
+      "name": "Tierra-asfalto",
+      "blurb": "Escape alto y radios 19\".",
+      "paint": "ktm-orange",
+      "parts": {
+        "chasis": "scrambler-cradle",
+        "motor": "twin-890",
+        "tanque": "scrambler-13",
+        "asiento": "pan-flat",
+        "ruedas": "scrambler-19",
+        "frenos": "abs-street",
+        "escape": "high-scrambler",
+        "carenado": "none",
+        "manillar": "high",
+        "faros": "round-classic"
+      }
+    }
+  ],
+  "defaultBuild": {
+    "paint": "ktm-orange",
+    "parts": {
+      "chasis": "street-trellis",
+      "motor": "twin-890",
+      "tanque": "naked-18",
+      "asiento": "naked-dual",
+      "ruedas": "sport-17",
+      "frenos": "abs-street",
+      "escape": "under-short",
+      "carenado": "none",
+      "manillar": "street",
+      "faros": "projector"
+    }
+  }
+}
